@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/sajimon/kurant/releases/download/v1.4/Kurant-1.4-8-arm64.dmg"><strong>Download Kurant 1.4 for Apple silicon</strong></a>
+  · <a href="#watch-and-listen">Watch with sound (24 s)</a>
   · <a href="https://github.com/sajimon/kurant/releases/tag/v1.4">Release notes and checksum</a>
 </p>
 
@@ -20,6 +21,14 @@ From my Windows 95 days, I remembered a tiny lighthouse beside the clock and the
 I found them again in **NC Scheduler**, a utility that came with Norton Commander 2.01 for Windows. The lighthouse was tucked away in a strip of 32 × 32 pixel images. The day and night chimes were still there, too.
 
 I wanted that little reminder of time passing on my Mac. That’s how Kurant started. Every hour, the lighthouse comes to life for five seconds, then settles back into the menu bar.
+
+## Watch and listen
+
+**Unmute the player** to hear all four chimes. Retro day and night start at 0:00 and 0:06. The modern versions start at 0:12 and 0:18.
+
+https://github.com/user-attachments/assets/8f9d45df-ed2b-40aa-9f7f-f0b3c13201a2
+
+The left side shows the menu bar icon recorded on a Mac and the two menu settings. The close-up on the right follows the same frames. Audio comes from Kurant 1.4, with levels adjusted for comparison.
 
 ## Two ways to visit the coast
 
