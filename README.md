@@ -44,7 +44,7 @@ Kurant stays quiet while your Mac is locked, the main display is asleep, or anot
 
 ## Credits
 
-Kurant is an independent project by Marcin Sporysz. The retro artwork and sounds come from NC Scheduler in Norton Commander for Windows. This repository hosts documentation and releases.
+The retro artwork and sounds come from NC Scheduler in Norton Commander for Windows. This repository hosts documentation and releases.
 
 The modern chime uses [the bell of the icebreaker *Kuna*](https://commons.wikimedia.org/wiki/File:WWS_IcebreakerKunashipsbell.ogg), recorded by Monika Widzicka for Work With Sounds / Museum of Municipal Engineering ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The recording was edited into three strikes, equalized and mixed with coastal field recordings.
 
