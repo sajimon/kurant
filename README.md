@@ -51,9 +51,11 @@ Kurant stays quiet while your Mac is locked, the main display is asleep, or anot
 
 **Requirements** · macOS 13 Ventura or later on a Mac with Apple silicon. The menu is available in English and Polish. The app and disk image are signed with Developer ID and notarized by Apple.
 
-## Credits
+## License and media credits
 
-The retro artwork and sounds come from NC Scheduler in Norton Commander for Windows. This repository hosts documentation and releases.
+The [MIT License](LICENSE) covers only Kurant’s original source code, tests and build scripts. **All artwork, icons, animations, audio and video are excluded**, including the media in this README and the app.
+
+The retro lighthouse graphics and the day and night chimes come from NC Scheduler in Norton Commander for Windows. Kurant grants no permission to reuse or redistribute these assets.
 
 The modern chime uses [the bell of the icebreaker *Kuna*](https://commons.wikimedia.org/wiki/File:WWS_IcebreakerKunashipsbell.ogg), recorded by Monika Widzicka for Work With Sounds / Museum of Municipal Engineering ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The recording was edited into three strikes, equalized and mixed with coastal field recordings.
 
