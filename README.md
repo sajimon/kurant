@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="images/kurant.png" width="640" alt="Kurant’s disk image. A pixel-art afternoon fades into a moonlit sea above the Kurant and Applications icons.">
+  <img src="assets/previews/kurant.png" width="640" alt="Kurant’s disk image. A pixel-art afternoon fades into a moonlit sea above the Kurant and Applications icons.">
 </p>
 
 ## Remember the lighthouse?
@@ -34,7 +34,7 @@ The left side shows the menu bar icon recorded on a Mac and the two menu setting
 
 | Retro mode on · default | Retro mode off |
 | :---: | :---: |
-| <img src="images/retro-day.gif" width="96" alt="Pixel lighthouse with seagulls by day"> <img src="images/retro-night.gif" width="96" alt="Pixel lighthouse with stars at night"> | <img src="images/modern.png" width="196" alt="The modern lighthouse by day and by night"> |
+| <img src="assets/previews/retro-day.gif" width="96" alt="Pixel lighthouse with seagulls by day"> <img src="assets/previews/retro-night.gif" width="96" alt="Pixel lighthouse with stars at night"> | <img src="assets/previews/modern.png" width="196" alt="The modern lighthouse by day and by night"> |
 | The original four-frame animation and the two chimes from NC Scheduler. | A smoother Retina animation and three strikes of the ship’s bell aboard the icebreaker *Kuna*. |
 
 Day starts at **06:00** and night at **18:00**, local time. In the modern version, you’ll hear gulls and water lapping during the day. At night, the gulls fall silent and a softer bell rings over the waves.
@@ -51,9 +51,39 @@ Kurant stays quiet while your Mac is locked, the main display is asleep, or anot
 
 **Requirements** · macOS 13 Ventura or later on a Mac with Apple silicon. The menu is available in English and Polish. The app and disk image are signed with Developer ID and notarized by Apple.
 
+## Build from source
+
+Kurant is a Swift 6 app built with AppKit and ImageIO. Start with the [menu bar app](src/main.swift), [clock and playback logic](src/Kurant.swift) or [modern lighthouse renderer](src/modern/Lighthouse.swift).
+
+Install the Xcode Command Line Tools with Swift 6, then run these commands in Terminal using zsh or bash. Both the [retro](assets/retro) and [modern](assets/modern) media are included, so the build works offline after cloning.
+
+```sh
+git clone https://github.com/sajimon/kurant.git
+cd kurant
+app="$PWD/.build/Kurant.app/Contents"
+mkdir -p "$app"/{MacOS,Resources}
+cp assets/{retro,modern}/* assets/SOURCES.md LICENSE "$app/Resources/"
+cp -R src/{en,pl}.lproj "$app/Resources/"
+cp src/Info.plist "$app/"
+swiftc -swift-version 6 -module-cache-path .build/modules -O src/*.swift -o "$app/MacOS/Kurant"
+codesign --force --sign - .build/Kurant.app
+```
+
+Run `open .build/Kurant.app` to try it. This build uses an ad hoc signature and keeps its preferences separate from the official release. No developer account is required.
+
+### Run the tests
+
+After building, run the [test suite](tests/main.swift) from the repository root. It checks scheduling, wake and daylight saving time, sound settings, both languages, animation frames and all four recordings without opening the app or playing audio.
+
+```sh
+codesign --verify --strict .build/Kurant.app
+swiftc -swift-version 6 -module-cache-path .build/modules src/Kurant.swift src/modern/Lighthouse.swift tests/main.swift -o .build/kurant-tests
+.build/kurant-tests "$PWD/.build/Kurant.app"
+```
+
 ## License and media credits
 
-The [MIT License](LICENSE) covers only Kurant’s original source code, tests and build scripts. **All artwork, icons, animations, audio and video are excluded**, including the media in this README and the app.
+The [MIT License](LICENSE) covers Kurant’s original source code and tests. **All artwork, icons, animations, audio and video are excluded**, including the media in this README and the app. See [media credits](assets/SOURCES.md) for recording details.
 
 The retro lighthouse graphics and the day and night chimes come from NC Scheduler in Norton Commander for Windows. Kurant grants no permission to reuse or redistribute these assets.
 
